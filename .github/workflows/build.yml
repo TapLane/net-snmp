@@ -22,7 +22,7 @@ jobs:
       - name: Build in Alpine ${{ matrix.arch }}
         uses: addnab/docker-run-action@v3
         with:
-          image: node:24.3.0-alpine
+          image: node:26.15.1-alpine
           options: --platform linux/${{ matrix.arch }} -v ${{ github.workspace }}:/work
           run: |
             apk update
