@@ -4,10 +4,14 @@ on:
 
 jobs:
   build-binaries:
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.runner }}
     strategy:
       matrix:
-        arch: [amd64, arm64]
+        include:
+          - arch: amd64
+            runner: ubuntu-latest
+          - arch: arm64
+            runner: ubuntu-24.04-arm
     steps:
       - name: Checkout net-snmp
         uses: actions/checkout@v4
@@ -15,9 +19,6 @@ jobs:
           repository: TapLane/net-snmp
           token: ${{ secrets.GITHUB_TOKEN }}
           fetch-depth: 0
-
-      - name: Set up QEMU
-        uses: docker/setup-qemu-action@v3
 
       - name: Build in Alpine ${{ matrix.arch }}
         uses: addnab/docker-run-action@v3
@@ -72,6 +73,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.BOT_PAT }}
         
       - name: Download all artifacts
         uses: actions/download-artifact@v4
